@@ -1,0 +1,37 @@
+name: Build SMART PRIVATE SCHOOL APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          unzip -o SMART_PRIVATE_SCHOOL_v3.05_PHONE_CLOUD_BUILD.zip
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.9'
+          arguments: -p SMART_PRIVATE_SCHOOL_ANDROID assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMART-PRIVATE-SCHOOL-v3.05-debug-apk
+          path: SMART_PRIVATE_SCHOOL_ANDROID/app/build/outputs/apk/debug/app-debug.apk
