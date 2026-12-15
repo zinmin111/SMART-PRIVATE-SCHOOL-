@@ -12,8 +12,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract Android project
-        run: |
-          unzip -o SMART_PRIVATE_SCHOOL_v3.05_PHONE_CLOUD_BUILD.zip
+        run: unzip -o SMART_PRIVATE_SCHOOL_v3.05_PHONE_CLOUD_BUILD.zip
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -25,13 +24,16 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Gradle
-        uses: gradle/gradle-build-action@v3
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-          arguments: -p SMART_PRIVATE_SCHOOL_ANDROID assembleDebug --stacktrace
+
+      - name: Build APK
+        run: gradle -p SMART_PRIVATE_SCHOOL_ANDROID assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SMART-PRIVATE-SCHOOL-v3.05-debug-apk
           path: SMART_PRIVATE_SCHOOL_ANDROID/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
